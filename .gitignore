@@ -1,0 +1,3 @@
+*.csv
+.venv
+Optimizer_New/LanguageModelOptimizer/

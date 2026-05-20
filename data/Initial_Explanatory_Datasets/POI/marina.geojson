@@ -1,0 +1,16 @@
+{
+"type": "FeatureCollection",
+"name": "gym",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "name": "Puerto deportivo de San Sebastián" }, "geometry": { "type": "Point", "coordinates": [ -1.9874192628956027, 43.322418340574096 ] } },
+{ "type": "Feature", "properties": { "name": "Puerto deportivo de Hondarribia" }, "geometry": { "type": "Point", "coordinates": [ -1.7949508275771682, 43.37571928035932 ] } },
+{ "type": "Feature", "properties": { "name": "Puerto deportivo de Orio" }, "geometry": { "type": "Point", "coordinates": [ -2.1270660464739444, 43.28393951733675 ] } },
+{ "type": "Feature", "properties": { "name": "Puerto deportivo de Getaria" }, "geometry": { "type": "Point", "coordinates": [ -2.2013769607335703, 43.30404161068472 ] } },
+{ "type": "Feature", "properties": { "name": "Puerto deportivo de Ondarroa" }, "geometry": { "type": "Point", "coordinates": [ -2.422220012222845, 43.323886418990085 ] } },
+{ "type": "Feature", "properties": { "name": "Puerto deportivo de Zumaia" }, "geometry": { "type": "Point", "coordinates": [ -2.2532561328214094, 43.29771187629074 ] } },
+{ "type": "Feature", "properties": { "name": "Beteranoen molla" }, "geometry": { "type": "Point", "coordinates": [ -1.78915450294201, 43.360257418297515 ] } },
+{ "type": "Feature", "properties": { "name": "Puerto de Mutriku" }, "geometry": { "type": "Point", "coordinates": [ -2.382792520750602, 43.307314903273074 ] } },
+{ "type": "Feature", "properties": { "name": "Puerto deportivo de Pasaia" }, "geometry": { "type": "Point", "coordinates": [ -1.9317111491660237, 43.32183814183571 ] } }
+]
+}

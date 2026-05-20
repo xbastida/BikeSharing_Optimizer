@@ -1,0 +1,21 @@
+{
+"type": "FeatureCollection",
+"name": "4942",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "IDENTIFICADOR": "L0424196", "name": "Mudanzas", "DIRECCIÓN": "Barrio Telleri, 2-A", "LOCALIDAD": "Ormaiztegi", "DESCRIPCIÓN CNAE": "Servicios de mudanza" }, "geometry": { "type": "Point", "coordinates": [ -2.2562697, 43.0440618 ] } },
+{ "type": "Feature", "properties": { "IDENTIFICADOR": "L0527711", "name": "Mudanzas", "DIRECCIÓN": "Calle Katea, 2", "LOCALIDAD": "Beasain", "DESCRIPCIÓN CNAE": "Servicios de mudanza" }, "geometry": { "type": "Point", "coordinates": [ -2.2152538, 43.0459905 ] } },
+{ "type": "Feature", "properties": { "IDENTIFICADOR": "L0423889", "name": "Mudanzas", "DIRECCIÓN": "Plaza Damaso Azkue, 2", "LOCALIDAD": "Azpeitia", "DESCRIPCIÓN CNAE": "Servicios de mudanza" }, "geometry": { "type": "Point", "coordinates": [ -2.2623469, 43.187146299999988 ] } },
+{ "type": "Feature", "properties": { "IDENTIFICADOR": "L0476293", "name": "Mudanzas", "DIRECCIÓN": "Paseo Ibaiondo, 3", "LOCALIDAD": "Bergara", "DESCRIPCIÓN CNAE": "Servicios de mudanza" }, "geometry": { "type": "Point", "coordinates": [ -2.4231658, 43.125919499999988 ] } },
+{ "type": "Feature", "properties": { "IDENTIFICADOR": "L0161551", "name": "Mudanzas Zazpi", "DIRECCIÓN": "Barrio Florida, 140", "LOCALIDAD": "Hernani", "DESCRIPCIÓN CNAE": "Servicios de mudanza" }, "geometry": { "type": "Point", "coordinates": [ -1.9689732, 43.2715921 ] } },
+{ "type": "Feature", "properties": { "IDENTIFICADOR": "L0204337", "name": "Mudanzas Y Guardamuebles Rio", "DIRECCIÓN": "Calle Donibane, 25", "LOCALIDAD": "Pasai Donibane", "DESCRIPCIÓN CNAE": "Servicios de mudanza" }, "geometry": { "type": "Point", "coordinates": [ -1.9009262, 43.3199222 ] } },
+{ "type": "Feature", "properties": { "IDENTIFICADOR": "L0108162", "name": "Mudanzas José", "DIRECCIÓN": "Calle Lauaizeta, 15", "LOCALIDAD": "Donostia / San Sebastián", "DESCRIPCIÓN CNAE": "Servicios de mudanza" }, "geometry": { "type": "Point", "coordinates": [ -1.9342244, 43.3132756 ] } },
+{ "type": "Feature", "properties": { "IDENTIFICADOR": "L0410488", "name": "Transportes y Mudanzas Orain", "DIRECCIÓN": "Calle Santa Bárbara, 6", "LOCALIDAD": "Donostia / San Sebastián", "DESCRIPCIÓN CNAE": "Servicios de mudanza" }, "geometry": { "type": "Point", "coordinates": [ -1.9294315, 43.3167904 ] } },
+{ "type": "Feature", "properties": { "IDENTIFICADOR": "L0087949", "name": "Mudanzas Norte", "DIRECCIÓN": "Grupo Gibeleta, 15-A", "LOCALIDAD": "Jaitzubia", "DESCRIPCIÓN CNAE": "Servicios de mudanza" }, "geometry": { "type": "Point", "coordinates": [ -1.7998109, 43.368603 ] } },
+{ "type": "Feature", "properties": { "IDENTIFICADOR": "L0452971", "name": "Irun Trasteros", "DIRECCIÓN": "Calle Burniola, A-4", "LOCALIDAD": "Irun", "DESCRIPCIÓN CNAE": "Servicios de mudanza" }, "geometry": { "type": "Point", "coordinates": [ -1.8091727, 43.3357276 ] } },
+{ "type": "Feature", "properties": { "IDENTIFICADOR": "L0435298", "name": "Mudanzas Aglobal Services", "DIRECCIÓN": "Calle Burniola, C-1", "LOCALIDAD": "Irun", "DESCRIPCIÓN CNAE": "Servicios de mudanza" }, "geometry": { "type": "Point", "coordinates": [ -1.8091727, 43.3357276 ] } },
+{ "type": "Feature", "properties": { "IDENTIFICADOR": "L0442140", "name": "Mudanzas Irun", "DIRECCIÓN": "Calle Auzolan, 23", "LOCALIDAD": "Irun", "DESCRIPCIÓN CNAE": "Servicios de mudanza" }, "geometry": { "type": "Point", "coordinates": [ -1.8073587, 43.3324203 ] } },
+{ "type": "Feature", "properties": { "IDENTIFICADOR": "L0477257", "name": "Trasteros Gipuzkoa", "DIRECCIÓN": "Calle Makurren, 3", "LOCALIDAD": "Lezo", "DESCRIPCIÓN CNAE": "Servicios de mudanza" }, "geometry": { "type": "Point", "coordinates": [ -1.8623302, 43.3227575 ] } },
+{ "type": "Feature", "properties": { "IDENTIFICADOR": "L0271117", "name": "Mudanzas", "DIRECCIÓN": "Calle Makurren, 3", "LOCALIDAD": "Lezo", "DESCRIPCIÓN CNAE": "Servicios de mudanza" }, "geometry": { "type": "Point", "coordinates": [ -1.8623302, 43.3227575 ] } }
+]
+}

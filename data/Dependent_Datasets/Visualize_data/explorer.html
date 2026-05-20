@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Station Data Explorer</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; }
+    #map { width: 100vw; height: 100vh; }
+
+    #panel {
+      position: fixed; top: 14px; right: 14px; z-index: 9999;
+      background: rgba(20,20,30,0.92); color: #eee;
+      border-radius: 10px; padding: 16px 18px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.5);
+      min-width: 230px;
+    }
+    #panel h3 {
+      font-size: 13px; font-weight: 600; letter-spacing: 0.5px;
+      text-transform: uppercase; color: #aaa; margin-bottom: 14px;
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 11px; color: #888; margin-bottom: 4px; }
+    .field select {
+      width: 100%; padding: 6px 8px; border-radius: 6px;
+      border: 1px solid #444; background: #2a2a3a; color: #eee;
+      font-size: 13px; cursor: pointer;
+    }
+    .field select:focus { outline: none; border-color: #66aaff; }
+    #info {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid #333;
+      font-size: 11px; color: #777; line-height: 1.5;
+    }
+
+    #legend {
+      position: fixed; bottom: 20px; right: 14px; z-index: 9999;
+      background: rgba(20,20,30,0.92); color: #eee;
+      border-radius: 8px; padding: 10px 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+      min-width: 190px; font-size: 11px;
+    }
+    #legend-title  { font-weight: 600; font-size: 12px; margin-bottom: 8px; color: #ddd; }
+    #legend-bar    { height: 10px; border-radius: 4px; margin-bottom: 4px; }
+    #legend-labels { display: flex; justify-content: space-between; color: #aaa; }
+
+    .leaflet-tooltip {
+      background: rgba(20,20,30,0.9); border: none; color: #eee;
+      font-size: 12px; border-radius: 6px; padding: 6px 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+<div id="map"></div>
+
+<div id="panel">
+  <h3>Station Explorer</h3>
+  <div class="field">
+    <label>Variable</label>
+    <select id="sel-var"></select>
+  </div>
+  <div id="info"></div>
+</div>
+
+<div id="legend">
+  <div id="legend-title"></div>
+  <div id="legend-bar"></div>
+  <div id="legend-labels">
+    <span id="legend-min"></span>
+    <span id="legend-max"></span>
+  </div>
+</div>
+
+<script>
+const STATIONS = [{"lon":-1.986424,"lat":43.321446,"name":"01 - UDALETXEA / AYUNTAMIENTO","departures":34646.0,"arrivals":35326.0,"total":69972.0,"Influence_Area":201665.77,"Corrected_Usage":0.34697},{"lon":-1.982296,"lat":43.322967,"name":"02 - BRETXA","departures":45936.0,"arrivals":47027.0,"total":92963.0,"Influence_Area":148807.36,"Corrected_Usage":0.62472},{"lon":-1.980052,"lat":43.321342,"name":"03 - SANTA KATALINA PLAZATXOA","departures":19278.0,"arrivals":20249.0,"total":39527.0,"Influence_Area":73076.86,"Corrected_Usage":0.540896},{"lon":-1.982483,"lat":43.320539,"name":"04 - ANDIA","departures":28937.0,"arrivals":29510.0,"total":58447.0,"Influence_Area":82382.98,"Corrected_Usage":0.709455},{"lon":-1.980584,"lat":43.319301,"name":"05 - SAN MARTZIAL","departures":14100.0,"arrivals":14328.0,"total":28428.0,"Influence_Area":70182.94,"Corrected_Usage":0.405056},{"lon":-1.981554,"lat":43.318323,"name":"06 - ARRASATE","departures":22146.0,"arrivals":22139.0,"total":44285.0,"Influence_Area":76733.66,"Corrected_Usage":0.577126},{"lon":-1.98601,"lat":43.317033,"name":"07 - MARQU\u00c9S MIRAFLORES","departures":36705.0,"arrivals":37669.0,"total":74374.0,"Influence_Area":192366.57,"Corrected_Usage":0.386626},{"lon":-1.982593,"lat":43.315793,"name":"08 - URDANETA","departures":31358.0,"arrivals":31931.0,"total":63289.0,"Influence_Area":99231.77,"Corrected_Usage":0.63779},{"lon":-1.981658,"lat":43.313339,"name":"09 - EASO","departures":43496.0,"arrivals":43496.0,"total":86992.0,"Influence_Area":126368.58,"Corrected_Usage":0.688399},{"lon":-1.977272,"lat":43.32278,"name":"10 - PE\u00d1A Y GO\u00d1I","departures":32312.0,"arrivals":33024.0,"total":65336.0,"Influence_Area":80192.6,"Corrected_Usage":0.814739},{"lon":-1.975448,"lat":43.322794,"name":"11 - SAN FRANTZISKO-IPARRAGIRRE","departures":22783.0,"arrivals":23265.0,"total":46048.0,"Influence_Area":65143.64,"Corrected_Usage":0.706869},{"lon":-1.97345,"lat":43.324109,"name":"12 - S.FRANTZISKO-GALTZADA NAGUSIA / GRAN V\u00cdA","departures":22745.0,"arrivals":22612.0,"total":45357.0,"Influence_Area":65475.24,"Corrected_Usage":0.692735},{"lon":-1.971089,"lat":43.325755,"name":"13 - SAN FRANTZISKO- NAFARROA","departures":32322.0,"arrivals":32629.0,"total":64951.0,"Influence_Area":141540.1,"Corrected_Usage":0.458888},{"lon":-1.971588,"lat":43.323802,"name":"14 - BERMINGHAM","departures":9940.0,"arrivals":10018.0,"total":19958.0,"Influence_Area":77976.91,"Corrected_Usage":0.255948},{"lon":-1.969948,"lat":43.323948,"name":"15 - SEGUNDO IZPIZUA","departures":20461.0,"arrivals":20764.0,"total":41225.0,"Influence_Area":127012.95,"Corrected_Usage":0.324573},{"lon":-1.959862,"lat":43.321262,"name":"16 - ATARIZAR","departures":15531.0,"arrivals":15633.0,"total":31164.0,"Influence_Area":282289.36,"Corrected_Usage":0.110397},{"lon":-1.956518,"lat":43.313246,"name":"17 - SAGASTIEDER","departures":17136.0,"arrivals":12413.0,"total":29549.0,"Influence_Area":262173.91,"Corrected_Usage":0.112708},{"lon":-1.975568,"lat":43.320261,"name":"18 - TERESA DE CALCUTA","departures":14804.0,"arrivals":15087.0,"total":29891.0,"Influence_Area":76473.12,"Corrected_Usage":0.390869},{"lon":-1.9774,"lat":43.317646,"name":"19 - FRANTZIA PASEALEKUA","departures":27874.0,"arrivals":28123.0,"total":55997.0,"Influence_Area":90586.52,"Corrected_Usage":0.61816},{"lon":-1.974992,"lat":43.317163,"name":"20 - TABAKALERA","departures":24055.0,"arrivals":24375.0,"total":48430.0,"Influence_Area":121209.45,"Corrected_Usage":0.399556},{"lon":-1.971482,"lat":43.316996,"name":"21 - KARMENGO ANDRE MARIA / VIRGEN DEL CARMEN","departures":30025.0,"arrivals":27580.0,"total":57605.0,"Influence_Area":156960.11,"Corrected_Usage":0.367004},{"lon":-1.980445,"lat":43.311191,"name":"22 - ANTSO JAKITUNA / SANCHO EL SABIO","departures":17057.0,"arrivals":17275.0,"total":34332.0,"Influence_Area":144441.72,"Corrected_Usage":0.237688},{"lon":-1.953469,"lat":43.316641,"name":"23 - GABRIEL CELAYA PLAZA","departures":8313.0,"arrivals":7618.0,"total":15931.0,"Influence_Area":234629.34,"Corrected_Usage":0.067899},{"lon":-1.982912,"lat":43.308504,"name":"24 - MORLANS","departures":16835.0,"arrivals":16828.0,"total":33663.0,"Influence_Area":178363.9,"Corrected_Usage":0.188732},{"lon":-1.979177,"lat":43.307924,"name":"25 - CORT\u00c1ZAR ARKITEKTOAK / ARQUITECTOS","departures":29629.0,"arrivals":30000.0,"total":59629.0,"Influence_Area":145899.15,"Corrected_Usage":0.4087},{"lon":-1.980475,"lat":43.305942,"name":"26 - JAVIER BARKAIZTEGI","departures":32914.0,"arrivals":33339.0,"total":66253.0,"Influence_Area":135945.96,"Corrected_Usage":0.487348},{"lon":-1.979894,"lat":43.302698,"name":"27 - PODAVINES","departures":15076.0,"arrivals":15196.0,"total":30272.0,"Influence_Area":182083.08,"Corrected_Usage":0.166254},{"lon":-1.976113,"lat":43.304339,"name":"28 - ISABEL II","departures":34804.0,"arrivals":34926.0,"total":69730.0,"Influence_Area":113198.92,"Corrected_Usage":0.615995},{"lon":-1.972965,"lat":43.306114,"name":"29 - EUSKAL KORTSARIOAK / CORSARIOS VASCOS","departures":27065.0,"arrivals":27730.0,"total":54795.0,"Influence_Area":199706.59,"Corrected_Usage":0.274378},{"lon":-1.971489,"lat":43.310072,"name":"30 - HUMBOLDT","departures":25358.0,"arrivals":24268.0,"total":49626.0,"Influence_Area":158181.73,"Corrected_Usage":0.313728},{"lon":-1.972104,"lat":43.312049,"name":"31 - BARCELONA","departures":31546.0,"arrivals":31970.0,"total":63516.0,"Influence_Area":188329.46,"Corrected_Usage":0.33726},{"lon":-1.967488,"lat":43.310841,"name":"32 - URBIA","departures":24460.0,"arrivals":24788.0,"total":49248.0,"Influence_Area":221273.35,"Corrected_Usage":0.222566},{"lon":-1.962056,"lat":43.304361,"name":"33 - ANTZIETA","departures":16518.0,"arrivals":16203.0,"total":32721.0,"Influence_Area":282289.36,"Corrected_Usage":0.115913},{"lon":-1.954125,"lat":43.296056,"name":"34 - TRANBIA","departures":12067.0,"arrivals":13946.0,"total":26013.0,"Influence_Area":282289.36,"Corrected_Usage":0.09215},{"lon":-1.993368,"lat":43.306917,"name":"35 - MUNTO","departures":18320.0,"arrivals":15572.0,"total":33892.0,"Influence_Area":261173.45,"Corrected_Usage":0.129768},{"lon":-1.988138,"lat":43.300719,"name":"36 - ERRONDOGAINA / ALTO DE ERRONDO","departures":15588.0,"arrivals":11813.0,"total":27401.0,"Influence_Area":165824.79,"Corrected_Usage":0.165241},{"lon":-1.991666,"lat":43.299026,"name":"37 - ANDOAIN","departures":13535.0,"arrivals":9323.0,"total":22858.0,"Influence_Area":204244.0,"Corrected_Usage":0.111915},{"lon":-2.00431,"lat":43.314502,"name":"38 - KRISTINA INFANTA","departures":23684.0,"arrivals":24264.0,"total":47948.0,"Influence_Area":144040.85,"Corrected_Usage":0.332878},{"lon":-2.005926,"lat":43.312508,"name":"39 - ZARAUTZ","departures":16726.0,"arrivals":16901.0,"total":33627.0,"Influence_Area":106286.1,"Corrected_Usage":0.316382},{"lon":-2.008883,"lat":43.311667,"name":"40 - TOLOSA HIRIB.-IRAKASLE ESKOLA/MAGISTERIO","departures":24927.0,"arrivals":25904.0,"total":50831.0,"Influence_Area":141352.59,"Corrected_Usage":0.359604},{"lon":-2.010537,"lat":43.30916,"name":"41 - TOLOSA HIRIBIDEA-KARLOS SANTAMARIA","departures":22862.0,"arrivals":24107.0,"total":46969.0,"Influence_Area":169114.9,"Corrected_Usage":0.277734},{"lon":-2.016588,"lat":43.306641,"name":"42 - BERIO 26","departures":12619.0,"arrivals":12670.0,"total":25289.0,"Influence_Area":188511.69,"Corrected_Usage":0.134151},{"lon":-2.008338,"lat":43.306743,"name":"43 - TOLOSA HIRIBIDEA-PSIKOLOGIA","departures":15464.0,"arrivals":17031.0,"total":32495.0,"Influence_Area":189593.35,"Corrected_Usage":0.171393},{"lon":-2.007654,"lat":43.303256,"name":"44 - BERNARDO ESTORNES","departures":14862.0,"arrivals":15335.0,"total":30197.0,"Influence_Area":185818.95,"Corrected_Usage":0.162508},{"lon":-2.004624,"lat":43.301378,"name":"45 - XABIER LIZARDI","departures":10656.0,"arrivals":11196.0,"total":21852.0,"Influence_Area":148514.56,"Corrected_Usage":0.147137},{"lon":-2.003352,"lat":43.302069,"name":"46 - TOLOSA HIRIBIDEA-AMERIKA","departures":13509.0,"arrivals":13843.0,"total":27352.0,"Influence_Area":137202.74,"Corrected_Usage":0.199355},{"lon":-1.938447,"lat":43.319832,"name":"47 - HERRERA","departures":9928.0,"arrivals":10202.0,"total":20130.0,"Influence_Area":198358.16,"Corrected_Usage":0.101483},{"lon":-1.939204,"lat":43.313163,"name":"48 - LARRATXO","departures":4457.0,"arrivals":4481.0,"total":8938.0,"Influence_Area":246542.95,"Corrected_Usage":0.036253},{"lon":-1.92803,"lat":43.318728,"name":"49- ALTZA KIROLDEGIA","departures":1615.0,"arrivals":1450.0,"total":3065.0,"Influence_Area":264170.79,"Corrected_Usage":0.011602},{"lon":-1.933879,"lat":43.317758,"name":"50- HARROBIETA PLAZATXOA","departures":3116.0,"arrivals":2399.0,"total":5515.0,"Influence_Area":215104.22,"Corrected_Usage":0.025639},{"lon":-1.94302,"lat":43.323695,"name":"51 - JULIO URKIXO 44","departures":4536.0,"arrivals":4721.0,"total":9257.0,"Influence_Area":239486.03,"Corrected_Usage":0.038654},{"lon":-1.997852,"lat":43.289259,"name":"52 - A\u00d1ORGA TXIKI","departures":4931.0,"arrivals":4729.0,"total":9660.0,"Influence_Area":282289.36,"Corrected_Usage":0.03422},{"lon":-1.951833,"lat":43.320182,"name":"53 - TXAPARRENE 26","departures":14973.0,"arrivals":15075.0,"total":30048.0,"Influence_Area":254744.79,"Corrected_Usage":0.117953},{"lon":-2.016997,"lat":43.305158,"name":"54 - BERIO 42","departures":10649.0,"arrivals":10838.0,"total":21487.0,"Influence_Area":190840.41,"Corrected_Usage":0.112591},{"lon":-1.993655,"lat":43.301937,"name":"55- BERA BERA","departures":6460.0,"arrivals":5948.0,"total":12408.0,"Influence_Area":201940.6,"Corrected_Usage":0.061444},{"lon":-1.93476,"lat":43.314205,"name":"56 - ALTZA SAN MARTZIAL PLAZA","departures":1055.0,"arrivals":955.0,"total":2010.0,"Influence_Area":215918.98,"Corrected_Usage":0.009309},{"lon":-1.998749,"lat":43.302416,"name":"57 - PAGOLA-LUGARITZ","departures":15523.0,"arrivals":15121.0,"total":30644.0,"Influence_Area":214322.97,"Corrected_Usage":0.14298},{"lon":-1.939116,"lat":43.322313,"name":"58 - NORNAHI PLAZATXOA","departures":5539.0,"arrivals":5788.0,"total":11327.0,"Influence_Area":181450.63,"Corrected_Usage":0.062425},{"lon":-1.922239,"lat":43.321211,"name":"59 - BUENAVISTA","departures":3606.0,"arrivals":3903.0,"total":7509.0,"Influence_Area":277656.57,"Corrected_Usage":0.027044},{"lon":-2.001045,"lat":43.31239,"name":"60 - ERREGEZAINTZA 28/ ESCOLTA REAL 28","departures":10821.0,"arrivals":10742.0,"total":21563.0,"Influence_Area":169956.15,"Corrected_Usage":0.126874},{"lon":-2.000771,"lat":43.315243,"name":"61 \u2013 SATRUSTEGI 1","departures":21912.0,"arrivals":22274.0,"total":44186.0,"Influence_Area":191455.31,"Corrected_Usage":0.23079},{"lon":-1.995429,"lat":43.310815,"name":"62 - PIO BAROJA 20","departures":10671.0,"arrivals":10539.0,"total":21210.0,"Influence_Area":251502.11,"Corrected_Usage":0.084333},{"lon":-2.006141,"lat":43.31068,"name":"63 - SERT PLAZA","departures":23816.0,"arrivals":24344.0,"total":48160.0,"Influence_Area":129001.87,"Corrected_Usage":0.373328},{"lon":-1.967836,"lat":43.31787,"name":"64 - AMETZAGA\u00d1A 47","departures":19361.0,"arrivals":19408.0,"total":38769.0,"Influence_Area":229853.08,"Corrected_Usage":0.168669},{"lon":-1.975384,"lat":43.302869,"name":"65 - OLAETA / FERRER\u00cdAS","departures":25666.0,"arrivals":26480.0,"total":52146.0,"Influence_Area":161388.89,"Corrected_Usage":0.323108},{"lon":-1.974655,"lat":43.321181,"name":"66 - ZUHAIZTI PLAZA","departures":17600.0,"arrivals":18006.0,"total":35606.0,"Influence_Area":80027.06,"Corrected_Usage":0.444925},{"lon":-1.979881,"lat":43.314847,"name":"67 - MORAZA 1","departures":12875.0,"arrivals":13085.0,"total":25960.0,"Influence_Area":113171.58,"Corrected_Usage":0.229386},{"lon":-1.974429,"lat":43.324364,"name":"68 - ZABALETA 35 ","departures":16707.0,"arrivals":17139.0,"total":33846.0,"Influence_Area":81914.17,"Corrected_Usage":0.413189},{"lon":-1.984954,"lat":43.300167,"name":"70 - TXAPILLO","departures":7482.0,"arrivals":6322.0,"total":13804.0,"Influence_Area":205462.9,"Corrected_Usage":0.067185}];
+const VARS     = ["departures", "arrivals", "total", "Influence_Area", "Corrected_Usage"];
+
+const PALETTE = [
+  [0.00, [0,   0,   180]],
+  [0.25, [0,   160, 220]],
+  [0.50, [80,  220, 120]],
+  [0.75, [255, 180,  30]],
+  [1.00, [220,  30,  30]],
+];
+
+function lerp(a, b, t) { return Math.round(a + t * (b - a)); }
+
+function valueToColor(t) {
+  t = Math.max(0, Math.min(1, t));
+  for (let i = 0; i < PALETTE.length - 1; i++) {
+    if (t <= PALETTE[i + 1][0]) {
+      const lo = PALETTE[i], hi = PALETTE[i + 1];
+      const f = (t - lo[0]) / (hi[0] - lo[0]);
+      return `rgb(${lerp(lo[1][0],hi[1][0],f)},${lerp(lo[1][1],hi[1][1],f)},${lerp(lo[1][2],hi[1][2],f)})`;
+    }
+  }
+  return `rgb(220,30,30)`;
+}
+
+function gradientCSS() {
+  return PALETTE.map(([t,[r,g,b]]) => `rgb(${r},${g},${b}) ${t*100}%`).join(", ");
+}
+
+const map = L.map("map", { preferCanvas: true }).setView([43.318, -1.981], 13);
+L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+  attribution: "© OpenStreetMap © CartoDB", maxZoom: 19
+}).addTo(map);
+
+let markers = [];
+
+function render() {
+  const varName = document.getElementById("sel-var").value;
+
+  const vals = STATIONS.map(s => s[varName]).filter(v => v != null && isFinite(v));
+  const vmin = Math.min(...vals);
+  const vmax = Math.max(...vals);
+  const vrange = (vmax - vmin) || 1;
+
+  markers.forEach(m => map.removeLayer(m));
+  markers = [];
+
+  STATIONS.forEach(s => {
+    const v   = s[varName];
+    const t   = (v - vmin) / vrange;
+    const col = valueToColor(t);
+    const r   = 6 + t * 10;   // radius 6–16 px scaled by value
+
+    const m = L.circleMarker([s.lat, s.lon], {
+      radius:      r,
+      fillColor:   col,
+      color:       "#fff",
+      weight:      1.2,
+      fillOpacity: 0.9,
+    });
+
+    m.bindTooltip(
+      `<b>${s.name}</b><br>` +
+      `<b>${varName}</b>: ${v.toLocaleString("en", { maximumFractionDigits: 4 })}`,
+      { sticky: true, opacity: 1 }
+    );
+    m.addTo(map);
+    markers.push(m);
+  });
+
+  // Legend
+  document.getElementById("legend-title").textContent = varName;
+  document.getElementById("legend-bar").style.background =
+    `linear-gradient(to right, ${gradientCSS()})`;
+  document.getElementById("legend-min").textContent =
+    vmin.toLocaleString("en", { maximumFractionDigits: 4 });
+  document.getElementById("legend-max").textContent =
+    vmax.toLocaleString("en", { maximumFractionDigits: 4 });
+
+  document.getElementById("info").textContent =
+    `${STATIONS.length} stations`;
+}
+
+const selVar = document.getElementById("sel-var");
+VARS.forEach(v => {
+  const o = document.createElement("option");
+  o.value = v; o.textContent = v;
+  selVar.appendChild(o);
+});
+
+selVar.addEventListener("change", render);
+render();
+</script>
+</body>
+</html>

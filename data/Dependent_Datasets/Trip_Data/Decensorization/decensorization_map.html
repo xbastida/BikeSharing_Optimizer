@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_72bf13b94bccf8db7598d8a1b3919d62 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div style="position:fixed;bottom:30px;left:30px;z-index:1000;background:white;
+     padding:12px 16px;border-radius:8px;box-shadow:2px 2px 6px rgba(0,0,0,.3);
+     font-size:13px;line-height:1.6">
+  <b>% increase from decensorization</b><br>
+  <span style="color:#0033ff">●</span> Low (0 %)<br>
+  <span style="color:#7f337f">●</span> Medium<br>
+  <span style="color:#ff3300">●</span> High<br>
+  <br><i>Hover a station for details</i>
+</div>
+    
+            <div class="folium-map" id="map_72bf13b94bccf8db7598d8a1b3919d62" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_72bf13b94bccf8db7598d8a1b3919d62 = L.map(
+                "map_72bf13b94bccf8db7598d8a1b3919d62",
+                {
+                    center: [43.318, -1.981],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 14,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_0ac038c63e7e96c55673532f87add085 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_0ac038c63e7e96c55673532f87add085.addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            var circle_marker_7267b21d2b05e2a0cd6525e6d300f10b = L.circleMarker(
+                [43.321446, -1.986424],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0433fa", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_7267b21d2b05e2a0cd6525e6d300f10b.bindTooltip(
+                `<div>
+                     <b>01 - UDALETXEA / AYUNTAMIENTO</b><br>─────────────────────────<br><b>Original trips:</b> 69,972<br>&nbsp;&nbsp;Departures: 34,646 &nbsp; Arrivals: 35,326<br><b>After decensorization:</b> 70,046<br>&nbsp;&nbsp;Synthetic added: 74 (+0.1%)<br>&nbsp;&nbsp;&nbsp;→ dep: +64 &nbsp; arr: +10<br>─────────────────────────<br><b>Time station was FULL:</b> 0.0 h (1 episodes)<br><b>Time station was EMPTY:</b> 2.9 h (35 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 23
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_976655b395f57bc12027309aca6cd671 = L.circleMarker(
+                [43.322967, -1.982296],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0a33f4", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_976655b395f57bc12027309aca6cd671.bindTooltip(
+                `<div>
+                     <b>02 - BRETXA</b><br>─────────────────────────<br><b>Original trips:</b> 92,963<br>&nbsp;&nbsp;Departures: 45,936 &nbsp; Arrivals: 47,027<br><b>After decensorization:</b> 93,187<br>&nbsp;&nbsp;Synthetic added: 224 (+0.2%)<br>&nbsp;&nbsp;&nbsp;→ dep: +135 &nbsp; arr: +89<br>─────────────────────────<br><b>Time station was FULL:</b> 0.4 h (7 episodes)<br><b>Time station was EMPTY:</b> 4.6 h (60 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f894849d9363a2b6053ba150c154bbda = L.circleMarker(
+                [43.321342, -1.980052],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2133dd", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_f894849d9363a2b6053ba150c154bbda.bindTooltip(
+                `<div>
+                     <b>03 - SANTA KATALINA PLAZATXOA</b><br>─────────────────────────<br><b>Original trips:</b> 39,527<br>&nbsp;&nbsp;Departures: 19,278 &nbsp; Arrivals: 20,249<br><b>After decensorization:</b> 39,829<br>&nbsp;&nbsp;Synthetic added: 302 (+0.8%)<br>&nbsp;&nbsp;&nbsp;→ dep: +236 &nbsp; arr: +66<br>─────────────────────────<br><b>Time station was FULL:</b> 0.4 h (6 episodes)<br><b>Time station was EMPTY:</b> 10.1 h (106 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_05d54970a698088a373f07bf58e98d4f = L.circleMarker(
+                [43.320539, -1.982483],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1233ec", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_05d54970a698088a373f07bf58e98d4f.bindTooltip(
+                `<div>
+                     <b>04 - ANDIA</b><br>─────────────────────────<br><b>Original trips:</b> 58,447<br>&nbsp;&nbsp;Departures: 28,937 &nbsp; Arrivals: 29,510<br><b>After decensorization:</b> 58,690<br>&nbsp;&nbsp;Synthetic added: 243 (+0.4%)<br>&nbsp;&nbsp;&nbsp;→ dep: +153 &nbsp; arr: +90<br>─────────────────────────<br><b>Time station was FULL:</b> 0.4 h (9 episodes)<br><b>Time station was EMPTY:</b> 5.7 h (69 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 23
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9b1b6055b984c145786ee815dad80c36 = L.circleMarker(
+                [43.319301, -1.980584],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3633c8", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_9b1b6055b984c145786ee815dad80c36.bindTooltip(
+                `<div>
+                     <b>05 - SAN MARTZIAL</b><br>─────────────────────────<br><b>Original trips:</b> 28,428<br>&nbsp;&nbsp;Departures: 14,100 &nbsp; Arrivals: 14,328<br><b>After decensorization:</b> 28,776<br>&nbsp;&nbsp;Synthetic added: 348 (+1.2%)<br>&nbsp;&nbsp;&nbsp;→ dep: +323 &nbsp; arr: +25<br>─────────────────────────<br><b>Time station was FULL:</b> 0.2 h (5 episodes)<br><b>Time station was EMPTY:</b> 13.7 h (139 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_77ed8888800a21bcaa2936919091065e = L.circleMarker(
+                [43.318323, -1.981554],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1133ed", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_77ed8888800a21bcaa2936919091065e.bindTooltip(
+                `<div>
+                     <b>06 - ARRASATE</b><br>─────────────────────────<br><b>Original trips:</b> 44,285<br>&nbsp;&nbsp;Departures: 22,146 &nbsp; Arrivals: 22,139<br><b>After decensorization:</b> 44,459<br>&nbsp;&nbsp;Synthetic added: 174 (+0.4%)<br>&nbsp;&nbsp;&nbsp;→ dep: +173 &nbsp; arr: +1<br>─────────────────────────<br><b>Time station was FULL:</b> 0.1 h (1 episodes)<br><b>Time station was EMPTY:</b> 8.3 h (87 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 16
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_26ff1493e7d98a872c3a21123a140bb2 = L.circleMarker(
+                [43.317033, -1.98601],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0833f6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_26ff1493e7d98a872c3a21123a140bb2.bindTooltip(
+                `<div>
+                     <b>07 - MARQUÉS MIRAFLORES</b><br>─────────────────────────<br><b>Original trips:</b> 74,374<br>&nbsp;&nbsp;Departures: 36,705 &nbsp; Arrivals: 37,669<br><b>After decensorization:</b> 74,510<br>&nbsp;&nbsp;Synthetic added: 136 (+0.2%)<br>&nbsp;&nbsp;&nbsp;→ dep: +136 &nbsp; arr: +0<br>─────────────────────────<br><b>Time station was FULL:</b> 0.0 h (0 episodes)<br><b>Time station was EMPTY:</b> 3.9 h (53 episodes)<br><b>Broken days (0 activity):</b> 16<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3d6b0bbe1d13b78384a88ae425addee0 = L.circleMarker(
+                [43.315793, -1.982593],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0733f7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_3d6b0bbe1d13b78384a88ae425addee0.bindTooltip(
+                `<div>
+                     <b>08 - URDANETA</b><br>─────────────────────────<br><b>Original trips:</b> 63,289<br>&nbsp;&nbsp;Departures: 31,358 &nbsp; Arrivals: 31,931<br><b>After decensorization:</b> 63,388<br>&nbsp;&nbsp;Synthetic added: 99 (+0.2%)<br>&nbsp;&nbsp;&nbsp;→ dep: +99 &nbsp; arr: +0<br>─────────────────────────<br><b>Time station was FULL:</b> 0.2 h (2 episodes)<br><b>Time station was EMPTY:</b> 2.4 h (33 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4b0a934ef4aeebefda37ab2ef3c6652a = L.circleMarker(
+                [43.313339, -1.981658],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0433fa", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_4b0a934ef4aeebefda37ab2ef3c6652a.bindTooltip(
+                `<div>
+                     <b>09 - EASO</b><br>─────────────────────────<br><b>Original trips:</b> 86,992<br>&nbsp;&nbsp;Departures: 43,496 &nbsp; Arrivals: 43,496<br><b>After decensorization:</b> 87,086<br>&nbsp;&nbsp;Synthetic added: 94 (+0.1%)<br>&nbsp;&nbsp;&nbsp;→ dep: +85 &nbsp; arr: +9<br>─────────────────────────<br><b>Time station was FULL:</b> 0.1 h (1 episodes)<br><b>Time station was EMPTY:</b> 1.9 h (23 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 24
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_06afad4dc0867b443619a1f140eb38de = L.circleMarker(
+                [43.32278, -1.977272],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0a33f4", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_06afad4dc0867b443619a1f140eb38de.bindTooltip(
+                `<div>
+                     <b>10 - PEÑA Y GOÑI</b><br>─────────────────────────<br><b>Original trips:</b> 65,336<br>&nbsp;&nbsp;Departures: 32,312 &nbsp; Arrivals: 33,024<br><b>After decensorization:</b> 65,495<br>&nbsp;&nbsp;Synthetic added: 159 (+0.2%)<br>&nbsp;&nbsp;&nbsp;→ dep: +149 &nbsp; arr: +10<br>─────────────────────────<br><b>Time station was FULL:</b> 0.0 h (1 episodes)<br><b>Time station was EMPTY:</b> 5.8 h (62 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_adbcf45b6b0988a99b9b6f41d796f282 = L.circleMarker(
+                [43.322794, -1.975448],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0f33ef", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_adbcf45b6b0988a99b9b6f41d796f282.bindTooltip(
+                `<div>
+                     <b>11 - SAN FRANTZISKO-IPARRAGIRRE</b><br>─────────────────────────<br><b>Original trips:</b> 46,048<br>&nbsp;&nbsp;Departures: 22,783 &nbsp; Arrivals: 23,265<br><b>After decensorization:</b> 46,208<br>&nbsp;&nbsp;Synthetic added: 160 (+0.3%)<br>&nbsp;&nbsp;&nbsp;→ dep: +140 &nbsp; arr: +20<br>─────────────────────────<br><b>Time station was FULL:</b> 0.6 h (6 episodes)<br><b>Time station was EMPTY:</b> 3.9 h (44 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e95b46d76a958b4df20c046accd3c8f3 = L.circleMarker(
+                [43.324109, -1.97345],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0c33f2", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_e95b46d76a958b4df20c046accd3c8f3.bindTooltip(
+                `<div>
+                     <b>12 - S.FRANTZISKO-GALTZADA NAGUSIA / GRAN VÍA</b><br>─────────────────────────<br><b>Original trips:</b> 45,357<br>&nbsp;&nbsp;Departures: 22,745 &nbsp; Arrivals: 22,612<br><b>After decensorization:</b> 45,484<br>&nbsp;&nbsp;Synthetic added: 127 (+0.3%)<br>&nbsp;&nbsp;&nbsp;→ dep: +76 &nbsp; arr: +51<br>─────────────────────────<br><b>Time station was FULL:</b> 1.3 h (15 episodes)<br><b>Time station was EMPTY:</b> 2.0 h (23 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 20
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fafd20b7fca36f039350d2126d2d5159 = L.circleMarker(
+                [43.325755, -1.971089],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0333fb", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_fafd20b7fca36f039350d2126d2d5159.bindTooltip(
+                `<div>
+                     <b>13 - SAN FRANTZISKO- NAFARROA</b><br>─────────────────────────<br><b>Original trips:</b> 64,951<br>&nbsp;&nbsp;Departures: 32,322 &nbsp; Arrivals: 32,629<br><b>After decensorization:</b> 64,996<br>&nbsp;&nbsp;Synthetic added: 45 (+0.1%)<br>&nbsp;&nbsp;&nbsp;→ dep: +23 &nbsp; arr: +22<br>─────────────────────────<br><b>Time station was FULL:</b> 0.2 h (2 episodes)<br><b>Time station was EMPTY:</b> 1.7 h (17 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f4e2066ad83c52b2d2bf68c692e73a78 = L.circleMarker(
+                [43.323802, -1.971588],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4433ba", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_f4e2066ad83c52b2d2bf68c692e73a78.bindTooltip(
+                `<div>
+                     <b>14 - BERMINGHAM</b><br>─────────────────────────<br><b>Original trips:</b> 19,958<br>&nbsp;&nbsp;Departures: 9,940 &nbsp; Arrivals: 10,018<br><b>After decensorization:</b> 20,263<br>&nbsp;&nbsp;Synthetic added: 305 (+1.5%)<br>&nbsp;&nbsp;&nbsp;→ dep: +292 &nbsp; arr: +13<br>─────────────────────────<br><b>Time station was FULL:</b> 0.3 h (3 episodes)<br><b>Time station was EMPTY:</b> 7.6 h (102 episodes)<br><b>Broken days (0 activity):</b> 9<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dec1855a01100ba21df6efc94ee37ca5 = L.circleMarker(
+                [43.323948, -1.969948],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0b33f3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_dec1855a01100ba21df6efc94ee37ca5.bindTooltip(
+                `<div>
+                     <b>15 - SEGUNDO IZPIZUA</b><br>─────────────────────────<br><b>Original trips:</b> 41,225<br>&nbsp;&nbsp;Departures: 20,461 &nbsp; Arrivals: 20,764<br><b>After decensorization:</b> 41,328<br>&nbsp;&nbsp;Synthetic added: 103 (+0.2%)<br>&nbsp;&nbsp;&nbsp;→ dep: +44 &nbsp; arr: +59<br>─────────────────────────<br><b>Time station was FULL:</b> 1.2 h (14 episodes)<br><b>Time station was EMPTY:</b> 1.8 h (15 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_77b9231f2a595c78d0719fa9ca51c7a8 = L.circleMarker(
+                [43.321262, -1.959862],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1e33e0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_77b9231f2a595c78d0719fa9ca51c7a8.bindTooltip(
+                `<div>
+                     <b>16 - ATARIZAR</b><br>─────────────────────────<br><b>Original trips:</b> 31,164<br>&nbsp;&nbsp;Departures: 15,531 &nbsp; Arrivals: 15,633<br><b>After decensorization:</b> 31,379<br>&nbsp;&nbsp;Synthetic added: 215 (+0.7%)<br>&nbsp;&nbsp;&nbsp;→ dep: +205 &nbsp; arr: +10<br>─────────────────────────<br><b>Time station was FULL:</b> 0.5 h (6 episodes)<br><b>Time station was EMPTY:</b> 2.0 h (41 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b54ed5a6466fe424b5c944f7694cdaf5 = L.circleMarker(
+                [43.313246, -1.956518],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1d33e1", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_b54ed5a6466fe424b5c944f7694cdaf5.bindTooltip(
+                `<div>
+                     <b>17 - SAGASTIEDER</b><br>─────────────────────────<br><b>Original trips:</b> 29,549<br>&nbsp;&nbsp;Departures: 17,136 &nbsp; Arrivals: 12,413<br><b>After decensorization:</b> 29,744<br>&nbsp;&nbsp;Synthetic added: 195 (+0.7%)<br>&nbsp;&nbsp;&nbsp;→ dep: +195 &nbsp; arr: +0<br>─────────────────────────<br><b>Time station was FULL:</b> 0.2 h (2 episodes)<br><b>Time station was EMPTY:</b> 2.4 h (44 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 20
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9885f6a3cd4bdf12c9cf9cba821b4f04 = L.circleMarker(
+                [43.320261, -1.975568],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1433ea", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_9885f6a3cd4bdf12c9cf9cba821b4f04.bindTooltip(
+                `<div>
+                     <b>18 - TERESA DE CALCUTA</b><br>─────────────────────────<br><b>Original trips:</b> 29,891<br>&nbsp;&nbsp;Departures: 14,804 &nbsp; Arrivals: 15,087<br><b>After decensorization:</b> 30,030<br>&nbsp;&nbsp;Synthetic added: 139 (+0.5%)<br>&nbsp;&nbsp;&nbsp;→ dep: +115 &nbsp; arr: +24<br>─────────────────────────<br><b>Time station was FULL:</b> 1.0 h (13 episodes)<br><b>Time station was EMPTY:</b> 2.1 h (29 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6ce9379a0476fef144a737d1f38d3175 = L.circleMarker(
+                [43.317646, -1.9774],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0333fb", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_6ce9379a0476fef144a737d1f38d3175.bindTooltip(
+                `<div>
+                     <b>19 - FRANTZIA PASEALEKUA</b><br>─────────────────────────<br><b>Original trips:</b> 55,997<br>&nbsp;&nbsp;Departures: 27,874 &nbsp; Arrivals: 28,123<br><b>After decensorization:</b> 56,039<br>&nbsp;&nbsp;Synthetic added: 42 (+0.1%)<br>&nbsp;&nbsp;&nbsp;→ dep: +32 &nbsp; arr: +10<br>─────────────────────────<br><b>Time station was FULL:</b> 0.0 h (1 episodes)<br><b>Time station was EMPTY:</b> 2.6 h (26 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 25
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_badf2edc4f4131a9c9dd929d7f02837f = L.circleMarker(
+                [43.317163, -1.974992],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0533f9", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_badf2edc4f4131a9c9dd929d7f02837f.bindTooltip(
+                `<div>
+                     <b>20 - TABAKALERA</b><br>─────────────────────────<br><b>Original trips:</b> 48,430<br>&nbsp;&nbsp;Departures: 24,055 &nbsp; Arrivals: 24,375<br><b>After decensorization:</b> 48,494<br>&nbsp;&nbsp;Synthetic added: 64 (+0.1%)<br>&nbsp;&nbsp;&nbsp;→ dep: +40 &nbsp; arr: +24<br>─────────────────────────<br><b>Time station was FULL:</b> 1.1 h (13 episodes)<br><b>Time station was EMPTY:</b> 0.7 h (11 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_10321238ea94d3a1dcb126873581f140 = L.circleMarker(
+                [43.316996, -1.971482],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0d33f1", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_10321238ea94d3a1dcb126873581f140.bindTooltip(
+                `<div>
+                     <b>21 - KARMENGO ANDRE MARIA / VIRGEN DEL CARMEN</b><br>─────────────────────────<br><b>Original trips:</b> 57,605<br>&nbsp;&nbsp;Departures: 30,025 &nbsp; Arrivals: 27,580<br><b>After decensorization:</b> 57,778<br>&nbsp;&nbsp;Synthetic added: 173 (+0.3%)<br>&nbsp;&nbsp;&nbsp;→ dep: +147 &nbsp; arr: +26<br>─────────────────────────<br><b>Time station was FULL:</b> 2.0 h (19 episodes)<br><b>Time station was EMPTY:</b> 1.1 h (20 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 20
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ac3c546fb494ace7da4a4aadc1fa4bab = L.circleMarker(
+                [43.311191, -1.980445],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2f33cf", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_ac3c546fb494ace7da4a4aadc1fa4bab.bindTooltip(
+                `<div>
+                     <b>22 - ANTSO JAKITUNA / SANCHO EL SABIO</b><br>─────────────────────────<br><b>Original trips:</b> 34,332<br>&nbsp;&nbsp;Departures: 17,057 &nbsp; Arrivals: 17,275<br><b>After decensorization:</b> 34,697<br>&nbsp;&nbsp;Synthetic added: 365 (+1.1%)<br>&nbsp;&nbsp;&nbsp;→ dep: +299 &nbsp; arr: +66<br>─────────────────────────<br><b>Time station was FULL:</b> 2.3 h (22 episodes)<br><b>Time station was EMPTY:</b> 4.3 h (61 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cfbeae1abdeb0cf4b65d7eefdd5b3201 = L.circleMarker(
+                [43.316641, -1.953469],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#92336c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_cfbeae1abdeb0cf4b65d7eefdd5b3201.bindTooltip(
+                `<div>
+                     <b>23 - GABRIEL CELAYA PLAZA</b><br>─────────────────────────<br><b>Original trips:</b> 15,931<br>&nbsp;&nbsp;Departures: 8,313 &nbsp; Arrivals: 7,618<br><b>After decensorization:</b> 16,455<br>&nbsp;&nbsp;Synthetic added: 524 (+3.3%)<br>&nbsp;&nbsp;&nbsp;→ dep: +517 &nbsp; arr: +7<br>─────────────────────────<br><b>Time station was FULL:</b> 0.8 h (8 episodes)<br><b>Time station was EMPTY:</b> 9.2 h (161 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dfc8057362d50214f6558f5b5fdd464f = L.circleMarker(
+                [43.308504, -1.982912],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1b33e3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_dfc8057362d50214f6558f5b5fdd464f.bindTooltip(
+                `<div>
+                     <b>24 - MORLANS</b><br>─────────────────────────<br><b>Original trips:</b> 33,663<br>&nbsp;&nbsp;Departures: 16,835 &nbsp; Arrivals: 16,828<br><b>After decensorization:</b> 33,871<br>&nbsp;&nbsp;Synthetic added: 208 (+0.6%)<br>&nbsp;&nbsp;&nbsp;→ dep: +161 &nbsp; arr: +47<br>─────────────────────────<br><b>Time station was FULL:</b> 2.9 h (32 episodes)<br><b>Time station was EMPTY:</b> 1.7 h (25 episodes)<br><b>Broken days (0 activity):</b> 2<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7b891ba8c5513ff791ea9a2067925f9f = L.circleMarker(
+                [43.307924, -1.979177],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0833f6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_7b891ba8c5513ff791ea9a2067925f9f.bindTooltip(
+                `<div>
+                     <b>25 - CORTÁZAR ARKITEKTOAK / ARQUITECTOS</b><br>─────────────────────────<br><b>Original trips:</b> 59,629<br>&nbsp;&nbsp;Departures: 29,629 &nbsp; Arrivals: 30,000<br><b>After decensorization:</b> 59,737<br>&nbsp;&nbsp;Synthetic added: 108 (+0.2%)<br>&nbsp;&nbsp;&nbsp;→ dep: +82 &nbsp; arr: +26<br>─────────────────────────<br><b>Time station was FULL:</b> 0.8 h (10 episodes)<br><b>Time station was EMPTY:</b> 1.2 h (16 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_01248b24f83d5cbb2aa7fe84579c8756 = L.circleMarker(
+                [43.305942, -1.980475],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0633f8", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_01248b24f83d5cbb2aa7fe84579c8756.bindTooltip(
+                `<div>
+                     <b>26 - JAVIER BARKAIZTEGI</b><br>─────────────────────────<br><b>Original trips:</b> 66,253<br>&nbsp;&nbsp;Departures: 32,914 &nbsp; Arrivals: 33,339<br><b>After decensorization:</b> 66,346<br>&nbsp;&nbsp;Synthetic added: 93 (+0.1%)<br>&nbsp;&nbsp;&nbsp;→ dep: +25 &nbsp; arr: +68<br>─────────────────────────<br><b>Time station was FULL:</b> 4.8 h (51 episodes)<br><b>Time station was EMPTY:</b> 0.2 h (3 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c65c9f5e4628c9efba79df2417736bf3 = L.circleMarker(
+                [43.302698, -1.979894],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2133dd", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_c65c9f5e4628c9efba79df2417736bf3.bindTooltip(
+                `<div>
+                     <b>27 - PODAVINES</b><br>─────────────────────────<br><b>Original trips:</b> 30,272<br>&nbsp;&nbsp;Departures: 15,076 &nbsp; Arrivals: 15,196<br><b>After decensorization:</b> 30,500<br>&nbsp;&nbsp;Synthetic added: 228 (+0.8%)<br>&nbsp;&nbsp;&nbsp;→ dep: +167 &nbsp; arr: +61<br>─────────────────────────<br><b>Time station was FULL:</b> 4.5 h (50 episodes)<br><b>Time station was EMPTY:</b> 2.2 h (37 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_715d0c4b72ee6f33165a4ed1ac7cbb66 = L.circleMarker(
+                [43.304339, -1.976113],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0533f9", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_715d0c4b72ee6f33165a4ed1ac7cbb66.bindTooltip(
+                `<div>
+                     <b>28 - ISABEL II</b><br>─────────────────────────<br><b>Original trips:</b> 69,730<br>&nbsp;&nbsp;Departures: 34,804 &nbsp; Arrivals: 34,926<br><b>After decensorization:</b> 69,820<br>&nbsp;&nbsp;Synthetic added: 90 (+0.1%)<br>&nbsp;&nbsp;&nbsp;→ dep: +20 &nbsp; arr: +70<br>─────────────────────────<br><b>Time station was FULL:</b> 4.1 h (44 episodes)<br><b>Time station was EMPTY:</b> 0.4 h (5 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 20
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0fa5b134b040bb787d79346f5481e7c8 = L.circleMarker(
+                [43.306114, -1.972965],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0c33f2", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_0fa5b134b040bb787d79346f5481e7c8.bindTooltip(
+                `<div>
+                     <b>29 - EUSKAL KORTSARIOAK / CORSARIOS VASCOS</b><br>─────────────────────────<br><b>Original trips:</b> 54,795<br>&nbsp;&nbsp;Departures: 27,065 &nbsp; Arrivals: 27,730<br><b>After decensorization:</b> 54,946<br>&nbsp;&nbsp;Synthetic added: 151 (+0.3%)<br>&nbsp;&nbsp;&nbsp;→ dep: +53 &nbsp; arr: +98<br>─────────────────────────<br><b>Time station was FULL:</b> 4.6 h (45 episodes)<br><b>Time station was EMPTY:</b> 0.6 h (7 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_457a1d291734835afef1041ff4a7ac9f = L.circleMarker(
+                [43.310072, -1.971489],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0633f8", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_457a1d291734835afef1041ff4a7ac9f.bindTooltip(
+                `<div>
+                     <b>30 - HUMBOLDT</b><br>─────────────────────────<br><b>Original trips:</b> 49,626<br>&nbsp;&nbsp;Departures: 25,358 &nbsp; Arrivals: 24,268<br><b>After decensorization:</b> 49,701<br>&nbsp;&nbsp;Synthetic added: 75 (+0.1%)<br>&nbsp;&nbsp;&nbsp;→ dep: +20 &nbsp; arr: +55<br>─────────────────────────<br><b>Time station was FULL:</b> 3.2 h (37 episodes)<br><b>Time station was EMPTY:</b> 0.2 h (4 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 20
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ecff46860955481ac6b0a569b48d2a7b = L.circleMarker(
+                [43.312049, -1.972104],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0333fb", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_ecff46860955481ac6b0a569b48d2a7b.bindTooltip(
+                `<div>
+                     <b>31 - BARCELONA</b><br>─────────────────────────<br><b>Original trips:</b> 63,516<br>&nbsp;&nbsp;Departures: 31,546 &nbsp; Arrivals: 31,970<br><b>After decensorization:</b> 63,566<br>&nbsp;&nbsp;Synthetic added: 50 (+0.1%)<br>&nbsp;&nbsp;&nbsp;→ dep: +9 &nbsp; arr: +41<br>─────────────────────────<br><b>Time station was FULL:</b> 1.6 h (15 episodes)<br><b>Time station was EMPTY:</b> 0.0 h (1 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9389fb2feaaa4a4e9ad0e382413c7bd0 = L.circleMarker(
+                [43.310841, -1.967488],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0333fb", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_9389fb2feaaa4a4e9ad0e382413c7bd0.bindTooltip(
+                `<div>
+                     <b>32 - URBIA</b><br>─────────────────────────<br><b>Original trips:</b> 49,248<br>&nbsp;&nbsp;Departures: 24,460 &nbsp; Arrivals: 24,788<br><b>After decensorization:</b> 49,284<br>&nbsp;&nbsp;Synthetic added: 36 (+0.1%)<br>&nbsp;&nbsp;&nbsp;→ dep: +1 &nbsp; arr: +35<br>─────────────────────────<br><b>Time station was FULL:</b> 1.2 h (12 episodes)<br><b>Time station was EMPTY:</b> 0.0 h (1 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e21e9b3531225abc4bf5ad611e75ce10 = L.circleMarker(
+                [43.304361, -1.962056],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0733f7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_e21e9b3531225abc4bf5ad611e75ce10.bindTooltip(
+                `<div>
+                     <b>33 - ANTZIETA</b><br>─────────────────────────<br><b>Original trips:</b> 32,721<br>&nbsp;&nbsp;Departures: 16,518 &nbsp; Arrivals: 16,203<br><b>After decensorization:</b> 32,777<br>&nbsp;&nbsp;Synthetic added: 56 (+0.2%)<br>&nbsp;&nbsp;&nbsp;→ dep: +24 &nbsp; arr: +32<br>─────────────────────────<br><b>Time station was FULL:</b> 1.4 h (15 episodes)<br><b>Time station was EMPTY:</b> 0.2 h (5 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ddede5ef3ed059698dfa81e2dda4c9c8 = L.circleMarker(
+                [43.296056, -1.954125],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0233fc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_ddede5ef3ed059698dfa81e2dda4c9c8.bindTooltip(
+                `<div>
+                     <b>34 - TRANBIA</b><br>─────────────────────────<br><b>Original trips:</b> 26,013<br>&nbsp;&nbsp;Departures: 12,067 &nbsp; Arrivals: 13,946<br><b>After decensorization:</b> 26,029<br>&nbsp;&nbsp;Synthetic added: 16 (+0.1%)<br>&nbsp;&nbsp;&nbsp;→ dep: +6 &nbsp; arr: +10<br>─────────────────────────<br><b>Time station was FULL:</b> 1.0 h (8 episodes)<br><b>Time station was EMPTY:</b> 0.1 h (2 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cef5ac790794305f9b84ec516491b081 = L.circleMarker(
+                [43.306917, -1.993368],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3633c8", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_cef5ac790794305f9b84ec516491b081.bindTooltip(
+                `<div>
+                     <b>35 - MUNTO</b><br>─────────────────────────<br><b>Original trips:</b> 33,892<br>&nbsp;&nbsp;Departures: 18,320 &nbsp; Arrivals: 15,572<br><b>After decensorization:</b> 34,304<br>&nbsp;&nbsp;Synthetic added: 412 (+1.2%)<br>&nbsp;&nbsp;&nbsp;→ dep: +412 &nbsp; arr: +0<br>─────────────────────────<br><b>Time station was FULL:</b> 0.0 h (0 episodes)<br><b>Time station was EMPTY:</b> 5.8 h (78 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4e4159b2499c4e30c3814ce8e2100cc7 = L.circleMarker(
+                [43.300719, -1.988138],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3c33c2", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_4e4159b2499c4e30c3814ce8e2100cc7.bindTooltip(
+                `<div>
+                     <b>36 - ERRONDOGAINA / ALTO DE ERRONDO</b><br>─────────────────────────<br><b>Original trips:</b> 27,401<br>&nbsp;&nbsp;Departures: 15,588 &nbsp; Arrivals: 11,813<br><b>After decensorization:</b> 27,775<br>&nbsp;&nbsp;Synthetic added: 374 (+1.4%)<br>&nbsp;&nbsp;&nbsp;→ dep: +374 &nbsp; arr: +0<br>─────────────────────────<br><b>Time station was FULL:</b> 0.0 h (0 episodes)<br><b>Time station was EMPTY:</b> 4.0 h (69 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 20
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b6c1b3c993125e7e4fbef10270a5a423 = L.circleMarker(
+                [43.299026, -1.991666],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5f339f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_b6c1b3c993125e7e4fbef10270a5a423.bindTooltip(
+                `<div>
+                     <b>37 - ANDOAIN</b><br>─────────────────────────<br><b>Original trips:</b> 22,858<br>&nbsp;&nbsp;Departures: 13,535 &nbsp; Arrivals: 9,323<br><b>After decensorization:</b> 23,350<br>&nbsp;&nbsp;Synthetic added: 492 (+2.1%)<br>&nbsp;&nbsp;&nbsp;→ dep: +492 &nbsp; arr: +0<br>─────────────────────────<br><b>Time station was FULL:</b> 0.0 h (0 episodes)<br><b>Time station was EMPTY:</b> 5.7 h (98 episodes)<br><b>Broken days (0 activity):</b> 1<br><b>Dock capacity:</b> 23
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e3fe706eb80559943a2d1d225ca5d22a = L.circleMarker(
+                [43.314502, -2.00431],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0b33f3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_e3fe706eb80559943a2d1d225ca5d22a.bindTooltip(
+                `<div>
+                     <b>38 - KRISTINA INFANTA</b><br>─────────────────────────<br><b>Original trips:</b> 47,948<br>&nbsp;&nbsp;Departures: 23,684 &nbsp; Arrivals: 24,264<br><b>After decensorization:</b> 48,070<br>&nbsp;&nbsp;Synthetic added: 122 (+0.2%)<br>&nbsp;&nbsp;&nbsp;→ dep: +52 &nbsp; arr: +70<br>─────────────────────────<br><b>Time station was FULL:</b> 1.3 h (16 episodes)<br><b>Time station was EMPTY:</b> 1.4 h (19 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e94769ce38f963ba1f513c61433facec = L.circleMarker(
+                [43.312508, -2.005926],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1533e9", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_e94769ce38f963ba1f513c61433facec.bindTooltip(
+                `<div>
+                     <b>39 - ZARAUTZ</b><br>─────────────────────────<br><b>Original trips:</b> 33,627<br>&nbsp;&nbsp;Departures: 16,726 &nbsp; Arrivals: 16,901<br><b>After decensorization:</b> 33,793<br>&nbsp;&nbsp;Synthetic added: 166 (+0.5%)<br>&nbsp;&nbsp;&nbsp;→ dep: +142 &nbsp; arr: +24<br>─────────────────────────<br><b>Time station was FULL:</b> 0.3 h (5 episodes)<br><b>Time station was EMPTY:</b> 4.6 h (43 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_077bcc342c36142b59b373397d22dde8 = L.circleMarker(
+                [43.311667, -2.008883],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0833f6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_077bcc342c36142b59b373397d22dde8.bindTooltip(
+                `<div>
+                     <b>40 - TOLOSA HIRIB.-IRAKASLE ESKOLA/MAGISTERIO</b><br>─────────────────────────<br><b>Original trips:</b> 50,831<br>&nbsp;&nbsp;Departures: 24,927 &nbsp; Arrivals: 25,904<br><b>After decensorization:</b> 50,921<br>&nbsp;&nbsp;Synthetic added: 90 (+0.2%)<br>&nbsp;&nbsp;&nbsp;→ dep: +87 &nbsp; arr: +3<br>─────────────────────────<br><b>Time station was FULL:</b> 0.2 h (2 episodes)<br><b>Time station was EMPTY:</b> 3.3 h (32 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 24
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_16957781ad447a5cb4453d66bb0ddeda = L.circleMarker(
+                [43.30916, -2.010537],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0b33f3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_16957781ad447a5cb4453d66bb0ddeda.bindTooltip(
+                `<div>
+                     <b>41 - TOLOSA HIRIBIDEA-KARLOS SANTAMARIA</b><br>─────────────────────────<br><b>Original trips:</b> 46,969<br>&nbsp;&nbsp;Departures: 22,862 &nbsp; Arrivals: 24,107<br><b>After decensorization:</b> 47,085<br>&nbsp;&nbsp;Synthetic added: 116 (+0.2%)<br>&nbsp;&nbsp;&nbsp;→ dep: +111 &nbsp; arr: +5<br>─────────────────────────<br><b>Time station was FULL:</b> 0.1 h (2 episodes)<br><b>Time station was EMPTY:</b> 1.8 h (26 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 25
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_40e6014b3f96e77ff6344a902ebbfe63 = L.circleMarker(
+                [43.306641, -2.016588],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#673397", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_40e6014b3f96e77ff6344a902ebbfe63.bindTooltip(
+                `<div>
+                     <b>42 - BERIO 26</b><br>─────────────────────────<br><b>Original trips:</b> 25,289<br>&nbsp;&nbsp;Departures: 12,619 &nbsp; Arrivals: 12,670<br><b>After decensorization:</b> 25,877<br>&nbsp;&nbsp;Synthetic added: 588 (+2.3%)<br>&nbsp;&nbsp;&nbsp;→ dep: +579 &nbsp; arr: +9<br>─────────────────────────<br><b>Time station was FULL:</b> 0.5 h (4 episodes)<br><b>Time station was EMPTY:</b> 11.1 h (126 episodes)<br><b>Broken days (0 activity):</b> 1<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c5d91cd8c9119f1e0bcbcef58f97f4e3 = L.circleMarker(
+                [43.306743, -2.008338],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2233dc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_c5d91cd8c9119f1e0bcbcef58f97f4e3.bindTooltip(
+                `<div>
+                     <b>43 - TOLOSA HIRIBIDEA-PSIKOLOGIA</b><br>─────────────────────────<br><b>Original trips:</b> 32,495<br>&nbsp;&nbsp;Departures: 15,464 &nbsp; Arrivals: 17,031<br><b>After decensorization:</b> 32,749<br>&nbsp;&nbsp;Synthetic added: 254 (+0.8%)<br>&nbsp;&nbsp;&nbsp;→ dep: +234 &nbsp; arr: +20<br>─────────────────────────<br><b>Time station was FULL:</b> 0.2 h (3 episodes)<br><b>Time station was EMPTY:</b> 8.0 h (86 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 17
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e8a97a130825d40800d8944e7dce5edd = L.circleMarker(
+                [43.303256, -2.007654],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1633e8", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_e8a97a130825d40800d8944e7dce5edd.bindTooltip(
+                `<div>
+                     <b>44 - BERNARDO ESTORNES</b><br>─────────────────────────<br><b>Original trips:</b> 30,197<br>&nbsp;&nbsp;Departures: 14,862 &nbsp; Arrivals: 15,335<br><b>After decensorization:</b> 30,347<br>&nbsp;&nbsp;Synthetic added: 150 (+0.5%)<br>&nbsp;&nbsp;&nbsp;→ dep: +132 &nbsp; arr: +18<br>─────────────────────────<br><b>Time station was FULL:</b> 0.6 h (10 episodes)<br><b>Time station was EMPTY:</b> 2.4 h (26 episodes)<br><b>Broken days (0 activity):</b> 2<br><b>Dock capacity:</b> 17
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_43523da81168efd4d54fa4e8c073c25e = L.circleMarker(
+                [43.301378, -2.004624],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2b33d3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_43523da81168efd4d54fa4e8c073c25e.bindTooltip(
+                `<div>
+                     <b>45 - XABIER LIZARDI</b><br>─────────────────────────<br><b>Original trips:</b> 21,852<br>&nbsp;&nbsp;Departures: 10,656 &nbsp; Arrivals: 11,196<br><b>After decensorization:</b> 22,064<br>&nbsp;&nbsp;Synthetic added: 212 (+1.0%)<br>&nbsp;&nbsp;&nbsp;→ dep: +181 &nbsp; arr: +31<br>─────────────────────────<br><b>Time station was FULL:</b> 1.4 h (13 episodes)<br><b>Time station was EMPTY:</b> 2.6 h (44 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_43564fbda9aa15dd2e901cf8248a35f5 = L.circleMarker(
+                [43.302069, -2.003352],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2033de", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_43564fbda9aa15dd2e901cf8248a35f5.bindTooltip(
+                `<div>
+                     <b>46 - TOLOSA HIRIBIDEA-AMERIKA</b><br>─────────────────────────<br><b>Original trips:</b> 27,352<br>&nbsp;&nbsp;Departures: 13,509 &nbsp; Arrivals: 13,843<br><b>After decensorization:</b> 27,554<br>&nbsp;&nbsp;Synthetic added: 202 (+0.7%)<br>&nbsp;&nbsp;&nbsp;→ dep: +131 &nbsp; arr: +71<br>─────────────────────────<br><b>Time station was FULL:</b> 2.0 h (19 episodes)<br><b>Time station was EMPTY:</b> 1.8 h (27 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c4ae7ff360559d27cbc05dec7b3bb00a = L.circleMarker(
+                [43.319832, -1.9384473],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0633f8", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_c4ae7ff360559d27cbc05dec7b3bb00a.bindTooltip(
+                `<div>
+                     <b>47 - HERRERA</b><br>─────────────────────────<br><b>Original trips:</b> 20,130<br>&nbsp;&nbsp;Departures: 9,928 &nbsp; Arrivals: 10,202<br><b>After decensorization:</b> 20,160<br>&nbsp;&nbsp;Synthetic added: 30 (+0.1%)<br>&nbsp;&nbsp;&nbsp;→ dep: +30 &nbsp; arr: +0<br>─────────────────────────<br><b>Time station was FULL:</b> 0.0 h (0 episodes)<br><b>Time station was EMPTY:</b> 0.4 h (8 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_17e37ba06d69fe9203705d580060963c = L.circleMarker(
+                [43.313163, -1.939204],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4833b6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_17e37ba06d69fe9203705d580060963c.bindTooltip(
+                `<div>
+                     <b>48 - LARRATXO</b><br>─────────────────────────<br><b>Original trips:</b> 8,938<br>&nbsp;&nbsp;Departures: 4,457 &nbsp; Arrivals: 4,481<br><b>After decensorization:</b> 9,084<br>&nbsp;&nbsp;Synthetic added: 146 (+1.6%)<br>&nbsp;&nbsp;&nbsp;→ dep: +142 &nbsp; arr: +4<br>─────────────────────────<br><b>Time station was FULL:</b> 0.7 h (7 episodes)<br><b>Time station was EMPTY:</b> 4.8 h (57 episodes)<br><b>Broken days (0 activity):</b> 1<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5aa860e8940d774bbd644801e7dfe1bf = L.circleMarker(
+                [43.318728, -1.92803],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4833b6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_5aa860e8940d774bbd644801e7dfe1bf.bindTooltip(
+                `<div>
+                     <b>49- ALTZA KIROLDEGIA</b><br>─────────────────────────<br><b>Original trips:</b> 3,065<br>&nbsp;&nbsp;Departures: 1,615 &nbsp; Arrivals: 1,450<br><b>After decensorization:</b> 3,115<br>&nbsp;&nbsp;Synthetic added: 50 (+1.6%)<br>&nbsp;&nbsp;&nbsp;→ dep: +50 &nbsp; arr: +0<br>─────────────────────────<br><b>Time station was FULL:</b> 0.0 h (0 episodes)<br><b>Time station was EMPTY:</b> 6.7 h (35 episodes)<br><b>Broken days (0 activity):</b> 12<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cc39fda996ac6c9313905e9c1b4c4045 = L.circleMarker(
+                [43.317758, -1.933879],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4e33b0", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_cc39fda996ac6c9313905e9c1b4c4045.bindTooltip(
+                `<div>
+                     <b>50- HARROBIETA PLAZATXOA</b><br>─────────────────────────<br><b>Original trips:</b> 5,515<br>&nbsp;&nbsp;Departures: 3,116 &nbsp; Arrivals: 2,399<br><b>After decensorization:</b> 5,612<br>&nbsp;&nbsp;Synthetic added: 97 (+1.8%)<br>&nbsp;&nbsp;&nbsp;→ dep: +97 &nbsp; arr: +0<br>─────────────────────────<br><b>Time station was FULL:</b> 0.0 h (0 episodes)<br><b>Time station was EMPTY:</b> 5.0 h (44 episodes)<br><b>Broken days (0 activity):</b> 1<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_13acca0d830ec3d2341433a1ab02396b = L.circleMarker(
+                [43.323695, -1.94302],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1033ee", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_13acca0d830ec3d2341433a1ab02396b.bindTooltip(
+                `<div>
+                     <b>51 - JULIO URKIXO 44</b><br>─────────────────────────<br><b>Original trips:</b> 9,257<br>&nbsp;&nbsp;Departures: 4,536 &nbsp; Arrivals: 4,721<br><b>After decensorization:</b> 9,291<br>&nbsp;&nbsp;Synthetic added: 34 (+0.4%)<br>&nbsp;&nbsp;&nbsp;→ dep: +34 &nbsp; arr: +0<br>─────────────────────────<br><b>Time station was FULL:</b> 0.0 h (0 episodes)<br><b>Time station was EMPTY:</b> 1.4 h (18 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_820f7ecce2b0b63e0145be4392b12b7c = L.circleMarker(
+                [43.289259, -1.997852],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2733d7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_820f7ecce2b0b63e0145be4392b12b7c.bindTooltip(
+                `<div>
+                     <b>52 - AÑORGA TXIKI</b><br>─────────────────────────<br><b>Original trips:</b> 9,660<br>&nbsp;&nbsp;Departures: 4,931 &nbsp; Arrivals: 4,729<br><b>After decensorization:</b> 9,746<br>&nbsp;&nbsp;Synthetic added: 86 (+0.9%)<br>&nbsp;&nbsp;&nbsp;→ dep: +86 &nbsp; arr: +0<br>─────────────────────────<br><b>Time station was FULL:</b> 0.0 h (0 episodes)<br><b>Time station was EMPTY:</b> 2.8 h (25 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fe4467001fd933eb4d0f7ed199dee4da = L.circleMarker(
+                [43.320182, -1.951833],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1833e6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_fe4467001fd933eb4d0f7ed199dee4da.bindTooltip(
+                `<div>
+                     <b>53 - TXAPARRENE 26</b><br>─────────────────────────<br><b>Original trips:</b> 30,048<br>&nbsp;&nbsp;Departures: 14,973 &nbsp; Arrivals: 15,075<br><b>After decensorization:</b> 30,216<br>&nbsp;&nbsp;Synthetic added: 168 (+0.6%)<br>&nbsp;&nbsp;&nbsp;→ dep: +167 &nbsp; arr: +1<br>─────────────────────────<br><b>Time station was FULL:</b> 0.3 h (3 episodes)<br><b>Time station was EMPTY:</b> 1.9 h (30 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c2e621ae3da58d23afb2515c6e4926d2 = L.circleMarker(
+                [43.305158, -2.016997],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5933a5", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_c2e621ae3da58d23afb2515c6e4926d2.bindTooltip(
+                `<div>
+                     <b>54 - BERIO 42</b><br>─────────────────────────<br><b>Original trips:</b> 21,487<br>&nbsp;&nbsp;Departures: 10,649 &nbsp; Arrivals: 10,838<br><b>After decensorization:</b> 21,917<br>&nbsp;&nbsp;Synthetic added: 430 (+2.0%)<br>&nbsp;&nbsp;&nbsp;→ dep: +412 &nbsp; arr: +18<br>─────────────────────────<br><b>Time station was FULL:</b> 1.6 h (18 episodes)<br><b>Time station was EMPTY:</b> 5.4 h (90 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ac9cee43ede6c57e64d9b524d86ad446 = L.circleMarker(
+                [43.301937, -1.993655],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b4334a", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_ac9cee43ede6c57e64d9b524d86ad446.bindTooltip(
+                `<div>
+                     <b>55- BERA BERA</b><br>─────────────────────────<br><b>Original trips:</b> 12,408<br>&nbsp;&nbsp;Departures: 6,460 &nbsp; Arrivals: 5,948<br><b>After decensorization:</b> 12,910<br>&nbsp;&nbsp;Synthetic added: 502 (+4.0%)<br>&nbsp;&nbsp;&nbsp;→ dep: +502 &nbsp; arr: +0<br>─────────────────────────<br><b>Time station was FULL:</b> 0.0 h (0 episodes)<br><b>Time station was EMPTY:</b> 16.8 h (180 episodes)<br><b>Broken days (0 activity):</b> 1<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_424d6fcd5aec83b486ca98a8c9ade61a = L.circleMarker(
+                [43.314205, -1.93476],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff3300", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_424d6fcd5aec83b486ca98a8c9ade61a.bindTooltip(
+                `<div>
+                     <b>56 - ALTZA SAN MARTZIAL PLAZA</b><br>─────────────────────────<br><b>Original trips:</b> 2,010<br>&nbsp;&nbsp;Departures: 1,055 &nbsp; Arrivals: 955<br><b>After decensorization:</b> 2,125<br>&nbsp;&nbsp;Synthetic added: 115 (+5.7%)<br>&nbsp;&nbsp;&nbsp;→ dep: +115 &nbsp; arr: +0<br>─────────────────────────<br><b>Time station was FULL:</b> 0.1 h (1 episodes)<br><b>Time station was EMPTY:</b> 18.5 h (102 episodes)<br><b>Broken days (0 activity):</b> 18<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a94b42b2d3da93589295a69ef5aef7d7 = L.circleMarker(
+                [43.302416, -1.998749],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2033de", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_a94b42b2d3da93589295a69ef5aef7d7.bindTooltip(
+                `<div>
+                     <b>57 - PAGOLA-LUGARITZ</b><br>─────────────────────────<br><b>Original trips:</b> 30,644<br>&nbsp;&nbsp;Departures: 15,523 &nbsp; Arrivals: 15,121<br><b>After decensorization:</b> 30,869<br>&nbsp;&nbsp;Synthetic added: 225 (+0.7%)<br>&nbsp;&nbsp;&nbsp;→ dep: +224 &nbsp; arr: +1<br>─────────────────────────<br><b>Time station was FULL:</b> 0.2 h (2 episodes)<br><b>Time station was EMPTY:</b> 2.3 h (36 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_859b72c2dc09792fec6fcee5479a3d84 = L.circleMarker(
+                [43.322313, -1.939116],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0633f8", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_859b72c2dc09792fec6fcee5479a3d84.bindTooltip(
+                `<div>
+                     <b>58 - NORNAHI PLAZATXOA</b><br>─────────────────────────<br><b>Original trips:</b> 11,327<br>&nbsp;&nbsp;Departures: 5,539 &nbsp; Arrivals: 5,788<br><b>After decensorization:</b> 11,343<br>&nbsp;&nbsp;Synthetic added: 16 (+0.1%)<br>&nbsp;&nbsp;&nbsp;→ dep: +16 &nbsp; arr: +0<br>─────────────────────────<br><b>Time station was FULL:</b> 0.0 h (0 episodes)<br><b>Time station was EMPTY:</b> 0.8 h (14 episodes)<br><b>Broken days (0 activity):</b> 30<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b63411374200d2d64fc7931357a472c4 = L.circleMarker(
+                [43.321211, -1.922239],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2633d8", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_b63411374200d2d64fc7931357a472c4.bindTooltip(
+                `<div>
+                     <b>59 - BUENAVISTA</b><br>─────────────────────────<br><b>Original trips:</b> 7,509<br>&nbsp;&nbsp;Departures: 3,606 &nbsp; Arrivals: 3,903<br><b>After decensorization:</b> 7,574<br>&nbsp;&nbsp;Synthetic added: 65 (+0.9%)<br>&nbsp;&nbsp;&nbsp;→ dep: +65 &nbsp; arr: +0<br>─────────────────────────<br><b>Time station was FULL:</b> 0.0 h (0 episodes)<br><b>Time station was EMPTY:</b> 2.6 h (38 episodes)<br><b>Broken days (0 activity):</b> 21<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e7f93d9734debf8258f8e573d2259001 = L.circleMarker(
+                [43.31239, -2.001045],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2f33cf", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_e7f93d9734debf8258f8e573d2259001.bindTooltip(
+                `<div>
+                     <b>60 - ERREGEZAINTZA 28/ ESCOLTA REAL 28</b><br>─────────────────────────<br><b>Original trips:</b> 21,563<br>&nbsp;&nbsp;Departures: 10,821 &nbsp; Arrivals: 10,742<br><b>After decensorization:</b> 21,791<br>&nbsp;&nbsp;Synthetic added: 228 (+1.1%)<br>&nbsp;&nbsp;&nbsp;→ dep: +218 &nbsp; arr: +10<br>─────────────────────────<br><b>Time station was FULL:</b> 0.5 h (8 episodes)<br><b>Time station was EMPTY:</b> 3.8 h (66 episodes)<br><b>Broken days (0 activity):</b> 2<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2fe642772a8ed299dddebd3494e21990 = L.circleMarker(
+                [43.315243, -2.000771],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1533e9", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_2fe642772a8ed299dddebd3494e21990.bindTooltip(
+                `<div>
+                     <b>61 – SATRUSTEGI 1</b><br>─────────────────────────<br><b>Original trips:</b> 44,186<br>&nbsp;&nbsp;Departures: 21,912 &nbsp; Arrivals: 22,274<br><b>After decensorization:</b> 44,396<br>&nbsp;&nbsp;Synthetic added: 210 (+0.5%)<br>&nbsp;&nbsp;&nbsp;→ dep: +195 &nbsp; arr: +15<br>─────────────────────────<br><b>Time station was FULL:</b> 0.6 h (6 episodes)<br><b>Time station was EMPTY:</b> 3.6 h (31 episodes)<br><b>Broken days (0 activity):</b> 59<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ea6e8cede9cae51aa205d5abec3f066c = L.circleMarker(
+                [43.310815, -1.995429],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#753389", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_ea6e8cede9cae51aa205d5abec3f066c.bindTooltip(
+                `<div>
+                     <b>62 - PIO BAROJA 20</b><br>─────────────────────────<br><b>Original trips:</b> 21,210<br>&nbsp;&nbsp;Departures: 10,671 &nbsp; Arrivals: 10,539<br><b>After decensorization:</b> 21,769<br>&nbsp;&nbsp;Synthetic added: 559 (+2.6%)<br>&nbsp;&nbsp;&nbsp;→ dep: +559 &nbsp; arr: +0<br>─────────────────────────<br><b>Time station was FULL:</b> 0.0 h (0 episodes)<br><b>Time station was EMPTY:</b> 11.6 h (159 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f9672a611054f39f5950d3aa8902b378 = L.circleMarker(
+                [43.31068, -2.006141],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0a33f4", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_f9672a611054f39f5950d3aa8902b378.bindTooltip(
+                `<div>
+                     <b>63 - SERT PLAZA</b><br>─────────────────────────<br><b>Original trips:</b> 48,160<br>&nbsp;&nbsp;Departures: 23,816 &nbsp; Arrivals: 24,344<br><b>After decensorization:</b> 48,272<br>&nbsp;&nbsp;Synthetic added: 112 (+0.2%)<br>&nbsp;&nbsp;&nbsp;→ dep: +85 &nbsp; arr: +27<br>─────────────────────────<br><b>Time station was FULL:</b> 0.8 h (10 episodes)<br><b>Time station was EMPTY:</b> 3.0 h (31 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_085efe1178d9fcdf10b0b92d9b02e559 = L.circleMarker(
+                [43.31787, -1.967836],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1b33e3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_085efe1178d9fcdf10b0b92d9b02e559.bindTooltip(
+                `<div>
+                     <b>64 - AMETZAGAÑA 47</b><br>─────────────────────────<br><b>Original trips:</b> 38,769<br>&nbsp;&nbsp;Departures: 19,361 &nbsp; Arrivals: 19,408<br><b>After decensorization:</b> 39,008<br>&nbsp;&nbsp;Synthetic added: 239 (+0.6%)<br>&nbsp;&nbsp;&nbsp;→ dep: +234 &nbsp; arr: +5<br>─────────────────────────<br><b>Time station was FULL:</b> 1.5 h (14 episodes)<br><b>Time station was EMPTY:</b> 2.6 h (45 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_38eb547b3101904569699c9ca6c58bd3 = L.circleMarker(
+                [43.302869, -1.975384],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0833f6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_38eb547b3101904569699c9ca6c58bd3.bindTooltip(
+                `<div>
+                     <b>65 - OLAETA / FERRERÍAS</b><br>─────────────────────────<br><b>Original trips:</b> 52,146<br>&nbsp;&nbsp;Departures: 25,666 &nbsp; Arrivals: 26,480<br><b>After decensorization:</b> 52,239<br>&nbsp;&nbsp;Synthetic added: 93 (+0.2%)<br>&nbsp;&nbsp;&nbsp;→ dep: +57 &nbsp; arr: +36<br>─────────────────────────<br><b>Time station was FULL:</b> 1.4 h (15 episodes)<br><b>Time station was EMPTY:</b> 1.9 h (21 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7e7020bcfeb183e90c6f8382094f39c7 = L.circleMarker(
+                [43.321181, -1.974655],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0933f5", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_7e7020bcfeb183e90c6f8382094f39c7.bindTooltip(
+                `<div>
+                     <b>66 - ZUHAIZTI PLAZA</b><br>─────────────────────────<br><b>Original trips:</b> 35,606<br>&nbsp;&nbsp;Departures: 17,600 &nbsp; Arrivals: 18,006<br><b>After decensorization:</b> 35,686<br>&nbsp;&nbsp;Synthetic added: 80 (+0.2%)<br>&nbsp;&nbsp;&nbsp;→ dep: +61 &nbsp; arr: +19<br>─────────────────────────<br><b>Time station was FULL:</b> 0.3 h (5 episodes)<br><b>Time station was EMPTY:</b> 1.1 h (13 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_17bcbdb6ccfdba55f526319aada0a26f = L.circleMarker(
+                [43.314847, -1.979881],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1c33e2", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_17bcbdb6ccfdba55f526319aada0a26f.bindTooltip(
+                `<div>
+                     <b>67 - MORAZA 1</b><br>─────────────────────────<br><b>Original trips:</b> 25,960<br>&nbsp;&nbsp;Departures: 12,875 &nbsp; Arrivals: 13,085<br><b>After decensorization:</b> 26,129<br>&nbsp;&nbsp;Synthetic added: 169 (+0.7%)<br>&nbsp;&nbsp;&nbsp;→ dep: +160 &nbsp; arr: +9<br>─────────────────────────<br><b>Time station was FULL:</b> 0.1 h (3 episodes)<br><b>Time station was EMPTY:</b> 4.0 h (45 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1232786b203535f29d72a4b8329657e8 = L.circleMarker(
+                [43.324364, -1.974429],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1033ee", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_1232786b203535f29d72a4b8329657e8.bindTooltip(
+                `<div>
+                     <b>68 - ZABALETA 35 </b><br>─────────────────────────<br><b>Original trips:</b> 33,846<br>&nbsp;&nbsp;Departures: 16,707 &nbsp; Arrivals: 17,139<br><b>After decensorization:</b> 33,967<br>&nbsp;&nbsp;Synthetic added: 121 (+0.4%)<br>&nbsp;&nbsp;&nbsp;→ dep: +117 &nbsp; arr: +4<br>─────────────────────────<br><b>Time station was FULL:</b> 0.2 h (2 episodes)<br><b>Time station was EMPTY:</b> 3.1 h (34 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 19
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c147451efde849e9524fa21f75c38d8d = L.circleMarker(
+                [43.300167, -1.984954],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc3302", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.2}
+            ).addTo(map_72bf13b94bccf8db7598d8a1b3919d62);
+        
+    
+            circle_marker_c147451efde849e9524fa21f75c38d8d.bindTooltip(
+                `<div>
+                     <b>70 - TXAPILLO</b><br>─────────────────────────<br><b>Original trips:</b> 13,804<br>&nbsp;&nbsp;Departures: 7,482 &nbsp; Arrivals: 6,322<br><b>After decensorization:</b> 14,585<br>&nbsp;&nbsp;Synthetic added: 781 (+5.7%)<br>&nbsp;&nbsp;&nbsp;→ dep: +779 &nbsp; arr: +2<br>─────────────────────────<br><b>Time station was FULL:</b> 0.3 h (2 episodes)<br><b>Time station was EMPTY:</b> 16.2 h (223 episodes)<br><b>Broken days (0 activity):</b> 0<br><b>Dock capacity:</b> 15
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>
